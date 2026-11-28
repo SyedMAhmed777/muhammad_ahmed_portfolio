@@ -73,7 +73,7 @@ export default function Nav() {
                   e.preventDefault();
                   scrollTo(link.href);
                 }}
-                className={`text-sm font-medium transition-colors hover:text-primary relative group ${
+                className={`text-base font-medium transition-colors hover:text-primary relative group ${
                   activeSection === link.href.substring(1) ? "text-primary" : "text-muted-foreground"
                 }`}
               >

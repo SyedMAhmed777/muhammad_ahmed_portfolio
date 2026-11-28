@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useSpring, useReducedMotion } from "framer-motion";
+import { useFinePointer } from "@/hooks/use-fine-pointer";
 import { ArrowDown, Mail, Linkedin, Download } from "lucide-react";
 import { SiBehance, SiDribbble } from "react-icons/si";
 
@@ -26,13 +27,39 @@ const socialLinks = [
 const words = ["Muhammad", "Ahmed"];
 
 export default function Hero() {
+  const reduce = useReducedMotion();
+  const fine = useFinePointer();
+  const spotlight = fine && !reduce;
+  const spotX = useSpring(useMotionValue(-600), { stiffness: 140, damping: 25 });
+  const spotY = useSpring(useMotionValue(-600), { stiffness: 140, damping: 25 });
+
+  const onPointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (!spotlight) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    spotX.set(e.clientX - r.left - 250);
+    spotY.set(e.clientY - r.top - 250);
+  };
+
   return (
     <section
       id="hero"
+      onPointerMove={onPointerMove}
       className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden"
     >
       <div className="absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-background" />
+        {spotlight && (
+          <motion.div
+            aria-hidden="true"
+            className="absolute w-[500px] h-[500px] rounded-full pointer-events-none"
+            style={{
+              x: spotX,
+              y: spotY,
+              background:
+                "radial-gradient(circle, hsl(var(--primary) / 0.14) 0%, transparent 65%)",
+            }}
+          />
+        )}
         <motion.div
           animate={{ scale: [1, 1.08, 1], opacity: [0.18, 0.28, 0.18] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
@@ -110,10 +137,10 @@ export default function Hero() {
           <p className="text-xl sm:text-2xl md:text-3xl font-display font-medium text-primary mb-6 tracking-tight">
             Product & UI/UX Designer
           </p>
-          <p className="text-foreground text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed mb-3 text-balance">
+          <p className="text-foreground text-xl sm:text-xl max-w-2xl mx-auto leading-relaxed mb-3 text-balance">
             I design products people understand on the first try.
           </p>
-          <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-12">
+          <p className="text-muted-foreground text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed mb-12">
             3+ years. 30+ projects shipped across fintech, health and IoT.
           </p>
         </motion.div>
@@ -172,7 +199,7 @@ export default function Hero() {
         >
           <ArrowDown className="w-5 h-5" />
         </motion.div>
-        <span className="text-xs tracking-widest uppercase">Scroll</span>
+        <span className="text-sm tracking-widest uppercase">Scroll</span>
       </motion.div>
     </section>
   );

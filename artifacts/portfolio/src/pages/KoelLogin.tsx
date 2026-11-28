@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { KeyRound } from "lucide-react";
+import { KoelSheet } from "@/components/koel/KoelShell";
 import { TopStrip } from "@/components/koel/TopStrip";
-import { KoelMark, PrimaryButton, SecondaryButton, useKoelBg } from "@/components/koel/shared";
+import { KoelMark, PrimaryButton, SecondaryButton } from "@/components/koel/shared";
 import { Divider, Field, StatusPanel, emailError } from "@/components/koel/form";
 
 export default function KoelLogin() {
@@ -10,7 +11,6 @@ export default function KoelLogin() {
   const [touched, setTouched] = useState(false);
   const [done, setDone] = useState(false);
 
-  useKoelBg();
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -26,7 +26,7 @@ export default function KoelLogin() {
   };
 
   return (
-    <div className="koel-page min-h-screen flex flex-col bg-[var(--k-paper)] text-[var(--k-text)] font-sans">
+    <KoelSheet>
       <a
         href="#koel-main"
         className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-full focus:bg-[var(--k-green)] focus:text-white focus:text-sm focus:font-medium focus:ring-2 focus:ring-[var(--k-saffron)]"
@@ -105,6 +105,6 @@ export default function KoelLogin() {
       <footer className="py-8 text-center text-sm text-[var(--k-muted)]">
         Concept project by Muhammad Ahmed
       </footer>
-    </div>
+    </KoelSheet>
   );
 }

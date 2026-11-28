@@ -3,7 +3,8 @@ import { Check, KeyRound } from "lucide-react";
 import { useHashLocation } from "@/hooks/use-hash-location";
 import { TopStrip } from "@/components/koel/TopStrip";
 import { goToGetStarted } from "@/components/koel/KoelNav";
-import { KoelMark, PrimaryButton, SecondaryButton, SlipCard, TokenTag, useKoelBg } from "@/components/koel/shared";
+import { KoelSheet } from "@/components/koel/KoelShell";
+import { KoelMark, PrimaryButton, SecondaryButton, SlipCard, TokenTag } from "@/components/koel/shared";
 import { Divider, Field, StatusPanel, emailError } from "@/components/koel/form";
 
 const CHECKLIST = [
@@ -23,7 +24,6 @@ export default function KoelSignup() {
   const clinicRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
 
-  useKoelBg();
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -136,7 +136,7 @@ export default function KoelSignup() {
   );
 
   return (
-    <div className="koel-page min-h-screen flex flex-col bg-[var(--k-paper)] text-[var(--k-text)] font-sans">
+    <KoelSheet>
       <a
         href="#koel-main"
         className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-full focus:bg-[var(--k-green)] focus:text-white focus:text-sm focus:font-medium focus:ring-2 focus:ring-[var(--k-saffron)]"
@@ -193,6 +193,6 @@ export default function KoelSignup() {
       <footer className="py-6 text-center text-sm text-[var(--k-muted)] bg-[var(--k-paper)]">
         Concept project by Muhammad Ahmed
       </footer>
-    </div>
+    </KoelSheet>
   );
 }

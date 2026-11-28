@@ -33,7 +33,7 @@ export default function About() {
           transition={{ duration: 0.7 }}
           className="flex items-center gap-4 mb-16"
         >
-          <span className="text-primary font-mono text-sm font-medium tracking-widest uppercase">01</span>
+          <span className="text-primary font-mono text-base font-medium tracking-widest uppercase">01</span>
           <div className="h-px flex-1 bg-border max-w-[60px]" />
           <h2 className="font-display font-bold text-4xl sm:text-5xl tracking-tighter">About Me</h2>
         </motion.div>
@@ -44,7 +44,7 @@ export default function About() {
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <p className="text-foreground/80 text-lg leading-relaxed mb-8">
+            <p className="text-foreground/80 text-xl leading-relaxed mb-8">
               Hi, I'm Muhammad Ahmed. I think good design should feel obvious. For three years I've been making that happen on web and mobile products.
             </p>
             <p className="text-muted-foreground leading-relaxed mb-12">
@@ -62,7 +62,7 @@ export default function About() {
                   data-testid={`stat-${label.toLowerCase().replace(/\s+/g, "-")}`}
                 >
                   <div className={`font-display font-bold text-3xl ${color} mb-1`}>{value}</div>
-                  <div className="text-muted-foreground text-xs leading-tight">{label}</div>
+                  <div className="text-muted-foreground text-sm leading-tight">{label}</div>
                 </motion.div>
               ))}
             </div>

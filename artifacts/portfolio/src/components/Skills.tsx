@@ -5,9 +5,8 @@ const skillGroups = [
   {
     category: "Design",
     skills: [
-      "UX Strategy", "Information Architecture", "User Flows", "Wireframing",
-      "Prototyping", "High-Fidelity Mockups", "Interaction Design",
-      "Experience Mapping", "Usability Testing", "Accessibility (WCAG)",
+      "Product Design", "UI Design", "UX Research",
+      "Prototyping", "Design Systems", "Accessibility (WCAG)",
     ],
     bar: "bg-violet-500",
     cardGlow: "hover:border-violet-500/30",
@@ -15,22 +14,9 @@ const skillGroups = [
     label: "text-violet-400",
   },
   {
-    category: "Research",
-    skills: [
-      "User Interviews", "Persona Development", "Competitor Analysis",
-      "A/B Testing", "Card Sorting", "Surveys", "Heuristic Evaluation",
-    ],
-    bar: "bg-cyan-500",
-    cardGlow: "hover:border-cyan-500/30",
-    chipHover: "hover:bg-cyan-500/15 hover:border-cyan-500/40 hover:text-cyan-400",
-    label: "text-cyan-400",
-  },
-  {
     category: "Tools",
     skills: [
-      "Figma (Auto Layouts & Variables)", "Sketch",
-      "Adobe Illustrator", "Adobe Photoshop",
-      "Figma AI", "Midjourney", "ChatGPT", "Claude Design",
+      "Figma", "Framer", "Webflow", "FigJam", "ProtoPie", "Maze",
     ],
     bar: "bg-amber-500",
     cardGlow: "hover:border-amber-500/30",
@@ -38,10 +24,9 @@ const skillGroups = [
     label: "text-amber-400",
   },
   {
-    category: "Process",
+    category: "AI and handoff",
     skills: [
-      "Agile / Scrum", "Design Systems", "Design Tokens",
-      "Component Libraries", "Cross-functional Collaboration", "Developer Handoff",
+      "Claude", "ChatGPT", "Figma AI", "Figma Dev Mode", "HTML and CSS",
     ],
     bar: "bg-emerald-500",
     cardGlow: "hover:border-emerald-500/30",
@@ -68,12 +53,12 @@ export default function Skills() {
           transition={{ duration: 0.7 }}
           className="flex items-center gap-4 mb-16"
         >
-          <span className="text-primary font-mono text-sm font-medium tracking-widest uppercase">03</span>
+          <span className="text-primary font-mono text-base font-medium tracking-widest uppercase">03</span>
           <div className="h-px flex-1 bg-border max-w-[60px]" />
           <h2 className="font-display font-bold text-4xl sm:text-5xl tracking-tighter">Skills</h2>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-3 gap-8">
           {skillGroups.map((group, groupIndex) => (
             <motion.div
               key={group.category}
@@ -84,7 +69,7 @@ export default function Skills() {
             >
               <div className="flex items-center gap-3 mb-5">
                 <div className={`w-1.5 h-6 rounded-full ${group.bar}`} />
-                <h3 className={`font-display font-semibold text-lg tracking-tight ${group.label}`}>{group.category}</h3>
+                <h3 className={`font-display font-semibold text-xl tracking-tight ${group.label}`}>{group.category}</h3>
               </div>
               <div className="flex flex-wrap gap-2">
                 {group.skills.map((skill, skillIndex) => (

@@ -82,7 +82,7 @@ export default function Experience() {
           transition={{ duration: 0.7 }}
           className="flex items-center gap-4 mb-16"
         >
-          <span className="text-primary font-mono text-sm font-medium tracking-widest uppercase">04</span>
+          <span className="text-primary font-mono text-base font-medium tracking-widest uppercase">04</span>
           <div className="h-px flex-1 bg-border max-w-[60px]" />
           <h2 className="font-display font-bold text-4xl sm:text-5xl tracking-tighter">Experience</h2>
         </motion.div>
@@ -112,17 +112,17 @@ export default function Experience() {
                 <div className={`flex-1 p-6 rounded-2xl bg-card border border-card-border transition-colors group ${exp.border}`}>
                   <div className="flex flex-wrap items-start justify-between gap-4 mb-3">
                     <div>
-                      <h3 className={`font-display font-bold text-xl tracking-tight transition-colors group-hover:${exp.color}`}>
+                      <h3 className={`font-display font-bold text-2xl tracking-tight transition-colors group-hover:${exp.color}`}>
                         {exp.company}
                       </h3>
                       <p className="font-medium mt-0.5 text-foreground/60">{exp.role}</p>
                     </div>
                     <div className="flex flex-col gap-1.5 text-right">
-                      <div className="flex items-center gap-1.5 text-muted-foreground text-sm justify-end">
+                      <div className="flex items-center gap-1.5 text-muted-foreground text-base justify-end">
                         <Calendar className="w-3.5 h-3.5 text-emerald-400" />
                         <span>{exp.period}</span>
                       </div>
-                      <div className="flex items-center gap-1.5 text-muted-foreground text-sm justify-end">
+                      <div className="flex items-center gap-1.5 text-muted-foreground text-base justify-end">
                         <MapPin className="w-3.5 h-3.5 text-rose-400" />
                         <span>{exp.location}</span>
                       </div>
@@ -130,7 +130,7 @@ export default function Experience() {
                   </div>
                   <ul className="space-y-1.5 mt-1">
                     {exp.bullets.map((b, j) => (
-                      <li key={j} className="flex items-start gap-2 text-muted-foreground text-sm leading-relaxed">
+                      <li key={j} className="flex items-start gap-2 text-muted-foreground text-base leading-relaxed">
                         <span className={`mt-1.5 w-1.5 h-1.5 rounded-full ${exp.dot} opacity-60 flex-shrink-0`} />
                         {b}
                       </li>

@@ -1,6 +1,6 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
-import { Mail, Send, Linkedin } from "lucide-react";
+import { Mail, Send, Linkedin, Copy, Check } from "lucide-react";
 import { SiBehance, SiDribbble } from "react-icons/si";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -39,6 +39,22 @@ export default function Contact() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
   const { toast } = useToast();
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText("muhammad.ahmed.9760@gmail.com");
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = "muhammad.ahmed.9760@gmail.com";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2000);
+  };
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -86,7 +102,7 @@ export default function Contact() {
           transition={{ duration: 0.7 }}
           className="flex items-center gap-4 mb-16"
         >
-          <span className="text-primary font-mono text-sm font-medium tracking-widest uppercase">06</span>
+          <span className="text-primary font-mono text-base font-medium tracking-widest uppercase">06</span>
           <div className="h-px flex-1 bg-border max-w-[60px]" />
           <h2 className="font-display font-bold text-4xl sm:text-5xl tracking-tighter">Get in Touch</h2>
         </motion.div>
@@ -115,8 +131,20 @@ export default function Contact() {
               <span className="font-medium">muhammad.ahmed.9760@gmail.com</span>
             </a>
 
+            <div className="mb-10 -mt-6" aria-live="polite">
+              <button
+                type="button"
+                onClick={copyEmail}
+                className="inline-flex items-center gap-2 px-4 py-2 min-h-11 rounded-full border border-border bg-card/50 text-sm font-medium text-muted-foreground hover:text-primary hover:border-primary/50 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                data-testid="button-copy-email"
+              >
+                {copied ? <Check className="w-4 h-4 text-primary" /> : <Copy className="w-4 h-4" />}
+                {copied ? "Copied" : "Copy email"}
+              </button>
+            </div>
+
             <div>
-              <p className="text-muted-foreground text-sm mb-4 uppercase tracking-widest font-medium">Find me on</p>
+              <p className="text-muted-foreground text-base mb-4 uppercase tracking-widest font-medium">Find me on</p>
               <div className="flex gap-3">
                 {socialLinks.map(({ icon: Icon, href, label }) => (
                   <motion.a
@@ -143,7 +171,7 @@ export default function Contact() {
           >
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
               <div>
-                <label className="block text-sm font-medium mb-2 text-foreground/80">Your Name</label>
+                <label className="block text-base font-medium mb-2 text-foreground/80">Your Name</label>
                 <input
                   {...form.register("name")}
                   placeholder="John Doe"
@@ -151,12 +179,12 @@ export default function Contact() {
                   data-testid="input-name"
                 />
                 {form.formState.errors.name && (
-                  <p className="text-destructive text-xs mt-1">{form.formState.errors.name.message}</p>
+                  <p className="text-destructive text-sm mt-1">{form.formState.errors.name.message}</p>
                 )}
               </div>
 
               <div>
-                <label className="block text-sm font-medium mb-2 text-foreground/80">Email Address</label>
+                <label className="block text-base font-medium mb-2 text-foreground/80">Email Address</label>
                 <input
                   {...form.register("email")}
                   type="email"
@@ -165,12 +193,12 @@ export default function Contact() {
                   data-testid="input-email"
                 />
                 {form.formState.errors.email && (
-                  <p className="text-destructive text-xs mt-1">{form.formState.errors.email.message}</p>
+                  <p className="text-destructive text-sm mt-1">{form.formState.errors.email.message}</p>
                 )}
               </div>
 
               <div>
-                <label className="block text-sm font-medium mb-2 text-foreground/80">Message</label>
+                <label className="block text-base font-medium mb-2 text-foreground/80">Message</label>
                 <textarea
                   {...form.register("message")}
                   rows={5}
@@ -179,7 +207,7 @@ export default function Contact() {
                   data-testid="input-message"
                 />
                 {form.formState.errors.message && (
-                  <p className="text-destructive text-xs mt-1">{form.formState.errors.message.message}</p>
+                  <p className="text-destructive text-sm mt-1">{form.formState.errors.message.message}</p>
                 )}
               </div>
 

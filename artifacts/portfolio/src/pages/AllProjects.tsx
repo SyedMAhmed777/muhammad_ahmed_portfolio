@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { projects } from "@/components/Projects";
+import TiltCard from "@/components/TiltCard";
 
 const categories = [
   "All",
@@ -72,6 +73,15 @@ export default function AllProjects() {
         ? projects.filter((p) => (p as any).badge === "Case Study")
         : projects.filter((p) => p.category === selectedCategory);
 
+  const openProject = (project: (typeof projects)[number]) => {
+    if (project.href) {
+      setBackDestination("/projects");
+      navigate(project.href);
+    } else if ((project as any).externalHref) {
+      window.open((project as any).externalHref, "_blank", "noopener");
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
@@ -82,7 +92,7 @@ export default function AllProjects() {
               sessionStorage.setItem("scroll_to_projects", "true");
               navigate("/");
             }}
-            className="inline-flex items-center gap-2 text-muted-foreground hover:text-white transition-colors text-sm font-medium"
+            className="inline-flex items-center gap-2 text-muted-foreground hover:text-white transition-colors text-base font-medium"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Home
@@ -92,7 +102,7 @@ export default function AllProjects() {
             All Projects<span className="text-primary">.</span>
           </span>
 
-          <span className="text-xs text-muted-foreground border border-border rounded-full px-3 py-1 bg-card">
+          <span className="text-sm text-muted-foreground border border-border rounded-full px-3 py-1 bg-card">
             {projects.length} Total Projects
           </span>
         </div>
@@ -140,7 +150,7 @@ export default function AllProjects() {
         >
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, i) => (
-              <motion.div
+              <TiltCard
                 key={project.id}
                 layout
                 initial={{ opacity: 0, scale: 0.95 }}
@@ -148,18 +158,16 @@ export default function AllProjects() {
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.4, delay: i * 0.05 }}
                 whileHover={{ y: -6 }}
-                onClick={() => {
-                  if (project.href) {
-                    setBackDestination("/projects");
-                    navigate(project.href);
-                  } else if ((project as any).externalHref)
-                    window.open(
-                      (project as any).externalHref,
-                      "_blank",
-                      "noopener",
-                    );
+                role="link"
+                tabIndex={0}
+                onClick={() => openProject(project)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    openProject(project);
+                  }
                 }}
-                className={`group relative rounded-2xl border border-card-border bg-card overflow-hidden cursor-pointer flex flex-col h-full`}
+                className={`group relative rounded-2xl border border-card-border bg-card overflow-hidden cursor-pointer flex flex-col h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background`}
               >
                 {/* Card thumbnail / placeholder */}
                 <div
@@ -322,13 +330,13 @@ export default function AllProjects() {
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex items-center gap-1.5 flex-wrap">
                       <span
-                        className={`text-xs font-medium px-2.5 py-1 rounded-full border ${project.chipColor ?? "text-primary bg-primary/10 border-primary/20"}`}
+                        className={`text-sm font-medium px-2.5 py-1 rounded-full border ${project.chipColor ?? "text-primary bg-primary/10 border-primary/20"}`}
                       >
                         {project.category}
                       </span>
                       {(project as any).badge && (
                         <span
-                          className={`text-xs font-medium px-2.5 py-1 rounded-full border ${project.chipColor ?? "text-primary bg-primary/10 border-primary/20"}`}
+                          className={`text-sm font-medium px-2.5 py-1 rounded-full border ${project.chipColor ?? "text-primary bg-primary/10 border-primary/20"}`}
                         >
                           {(project as any).badge}
                         </span>
@@ -345,21 +353,21 @@ export default function AllProjects() {
                     </div>
                   </div>
 
-                  <h3 className="font-display font-bold text-xl tracking-tight mb-1 group-hover:text-white transition-colors duration-300">
+                  <h3 className="font-display font-bold text-2xl tracking-tight mb-1 group-hover:text-white transition-colors duration-300">
                     {project.name}
                   </h3>
-                  <p className="text-foreground/70 text-sm font-medium mb-2">{project.subtitle}</p>
-                  <p className="text-muted-foreground text-sm mb-6 leading-relaxed line-clamp-3 flex-grow">
+                  <p className="text-foreground/70 text-base font-medium mb-2">{project.subtitle}</p>
+                  <p className="text-muted-foreground text-base mb-6 leading-relaxed line-clamp-3 flex-grow">
                     {project.description}
                   </p>
                 </div>
-              </motion.div>
+              </TiltCard>
             ))}
           </AnimatePresence>
         </motion.div>
       </main>
 
-      <footer className="border-t border-border py-12 text-center text-muted-foreground text-sm">
+      <footer className="border-t border-border py-12 text-center text-muted-foreground text-base">
         <p>© {new Date().getFullYear()} Muhammad Ahmed. All rights reserved.</p>
       </footer>
     </div>

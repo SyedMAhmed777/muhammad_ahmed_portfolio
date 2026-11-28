@@ -1,7 +1,10 @@
-import { useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useHashLocation } from "@/hooks/use-hash-location";
-import { motion, useInView } from "framer-motion";
-import { ArrowUpRight, LayoutDashboard, Smartphone, Palette, Gamepad2, MessagesSquare } from "lucide-react";
+import { motion, useInView, AnimatePresence } from "framer-motion";
+import { ArrowUpRight, ArrowLeft, ArrowRight, LayoutDashboard, Smartphone, Palette, Gamepad2, MessagesSquare } from "lucide-react";
+import TiltCard from "@/components/TiltCard";
+
+const FILTERS = ["All", "Landing Page", "Web Design", "Mobile App", "Branding"] as const;
 
 const toolColors: Record<string, string> = {
   "Figma":              "text-violet-400 bg-violet-400/10 border-violet-400/20",
@@ -132,6 +135,43 @@ export default function Projects() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
   const [, navigate] = useHashLocation();
+  const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(false);
+
+  const filtered = filter === "All" ? projects : projects.filter((p) => p.category === filter);
+
+  const updateEnds = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setAtStart(el.scrollLeft <= 2);
+    setAtEnd(el.scrollLeft >= el.scrollWidth - el.clientWidth - 2);
+  }, []);
+
+  useEffect(() => {
+    updateEnds();
+  }, [filtered.length, updateEnds]);
+
+  const selectFilter = (f: (typeof FILTERS)[number]) => {
+    setFilter(f);
+    scrollRef.current?.scrollTo({ left: 0 });
+  };
+
+  const scrollByCard = (dir: number) => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const card = el.querySelector<HTMLElement>("[data-card]");
+    el.scrollBy({ left: dir * ((card?.offsetWidth ?? 380) + 24), behavior: "smooth" });
+  };
+
+  const openProject = (project: (typeof projects)[number]) => {
+    if (project.href) {
+      sessionStorage.setItem("scroll_to_projects", "true");
+      navigate(project.href);
+    } else if ((project as any).externalHref) {
+      window.open((project as any).externalHref, "_blank", "noopener");
+    }
+  };
 
   const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
   const getAssetUrl = (url: string) => {
@@ -154,7 +194,7 @@ export default function Projects() {
             transition={{ duration: 0.7 }}
             className="flex items-center gap-4"
           >
-            <span className="text-primary font-mono text-sm font-medium tracking-widest uppercase">02</span>
+            <span className="text-primary font-mono text-base font-medium tracking-widest uppercase">02</span>
             <div className="h-px flex-1 bg-border max-w-[60px]" />
             <h2 className="font-display font-bold text-4xl sm:text-5xl tracking-tighter">Selected Work</h2>
           </motion.div>
@@ -169,12 +209,54 @@ export default function Projects() {
           A few projects I'm proud of. Each one started with a real problem.
         </motion.p>
 
+        {/* Filter pills + strip arrows */}
+        <div className="flex items-center justify-between gap-4 mb-8">
+          <div className="flex gap-2 flex-wrap">
+            {FILTERS.map((f) => (
+              <button
+                key={f}
+                type="button"
+                aria-pressed={filter === f}
+                onClick={() => selectFilter(f)}
+                className={`px-4 py-2 min-h-11 rounded-full border text-sm font-medium transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+                  filter === f
+                    ? "bg-primary text-primary-foreground border-primary"
+                    : "bg-card text-muted-foreground border-card-border hover:text-foreground hover:border-primary/40"
+                }`}
+              >
+                {f}
+              </button>
+            ))}
+          </div>
+          <div className="hidden sm:flex gap-2 shrink-0">
+            <button
+              type="button"
+              aria-label="Scroll projects left"
+              disabled={atStart}
+              onClick={() => scrollByCard(-1)}
+              className="w-11 h-11 rounded-full border border-card-border bg-card flex items-center justify-center text-foreground transition-colors hover:border-primary/40 disabled:opacity-30 disabled:cursor-default cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              <ArrowLeft className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              aria-label="Scroll projects right"
+              disabled={atEnd}
+              onClick={() => scrollByCard(1)}
+              className="w-11 h-11 rounded-full border border-card-border bg-card flex items-center justify-center text-foreground transition-colors hover:border-primary/40 disabled:opacity-30 disabled:cursor-default cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
         {/*
           Horizontal scroll strip that starts aligned inside the container
           but bleeds out dynamically to the right up to a max-width of 1440px.
         */}
         <div
           ref={scrollRef}
+          onScroll={updateEnds}
           className="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4"
           style={{
             scrollbarWidth: "none",
@@ -183,22 +265,27 @@ export default function Projects() {
             paddingRight: "2rem",
           }}
         >
-            {projects.slice(0, 3).map((project, i) => (
-              <motion.div
+          <AnimatePresence mode="popLayout" initial={false}>
+            {filtered.map((project, i) => (
+              <TiltCard
                 key={project.id}
                 data-card
+                layout
                 initial={{ opacity: 0, y: 40 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
+                exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.7, delay: 0.15 + i * 0.12, ease: [0.16, 1, 0.3, 1] }}
                 whileHover={{ y: -6 }}
-                onClick={() => {
-                  if (project.href) {
-                    sessionStorage.setItem("scroll_to_projects", "true");
-                    navigate(project.href);
+                role="link"
+                tabIndex={0}
+                onClick={() => openProject(project)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    openProject(project);
                   }
-                  else if ((project as any).externalHref) window.open((project as any).externalHref, "_blank", "noopener");
                 }}
-                className={`group relative rounded-2xl border border-card-border bg-card overflow-hidden shrink-0 snap-start w-[320px] sm:w-[360px] lg:w-[380px] ${project.href || (project as any).externalHref ? "cursor-pointer" : ""}`}
+                className={`group relative rounded-2xl border border-card-border bg-card overflow-hidden shrink-0 snap-start w-[320px] sm:w-[360px] lg:w-[380px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${project.href || (project as any).externalHref ? "cursor-pointer" : ""}`}
                 data-testid={`card-project-${project.id}`}
               >
                 {/* Card thumbnail / placeholder */}
@@ -328,11 +415,11 @@ export default function Projects() {
                 <div className="p-6">
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className={`text-xs font-medium px-2.5 py-1 rounded-full border ${(project as any).chipColor ?? "text-primary bg-primary/10 border-primary/20"}`}>
+                      <span className={`text-sm font-medium px-2.5 py-1 rounded-full border ${(project as any).chipColor ?? "text-primary bg-primary/10 border-primary/20"}`}>
                         {project.category}
                       </span>
                       {(project.href || (project as any).externalHref) && (
-                        <span className={`text-xs font-medium px-2.5 py-1 rounded-full border ${(project as any).chipColor ?? "text-primary bg-primary/10 border-primary/20"}`}>
+                        <span className={`text-sm font-medium px-2.5 py-1 rounded-full border ${(project as any).chipColor ?? "text-primary bg-primary/10 border-primary/20"}`}>
                           {(project as any).badge ?? "Case Study"}
                         </span>
                       )}
@@ -348,16 +435,17 @@ export default function Projects() {
                     </div>
                   </div>
 
-                  <h3 className="font-display font-bold text-xl tracking-tight mb-1 group-hover:text-white transition-colors duration-300">
+                  <h3 className="font-display font-bold text-2xl tracking-tight mb-1 group-hover:text-white transition-colors duration-300">
                     {project.name}
                   </h3>
-                  <p className="text-foreground/70 text-sm font-medium mb-2">{project.subtitle}</p>
-                  <p className="text-muted-foreground text-sm mb-4 leading-relaxed line-clamp-3">
+                  <p className="text-foreground/70 text-base font-medium mb-2">{project.subtitle}</p>
+                  <p className="text-muted-foreground text-base mb-4 leading-relaxed line-clamp-3">
                     {project.description}
                   </p>
                 </div>
-              </motion.div>
+              </TiltCard>
             ))}
+          </AnimatePresence>
           </div>
         </div>
 

@@ -19,6 +19,22 @@ export function SkipLink() {
   );
 }
 
+/* centred sheet on dark backdrop at >=1024px; full-bleed paper below */
+export function KoelSheet({ children, className = "" }: { children: ReactNode; className?: string }) {
+  useKoelBg();
+  return (
+    <div className="koel-backdrop min-h-screen lg:py-8 lg:px-6">
+      <div
+        className={`koel-page font-sans w-full max-w-[1280px] mx-auto lg:rounded-[20px] overflow-x-clip lg:overflow-hidden
+          lg:shadow-[0_48px_120px_-24px_rgba(0,0,0,0.7)] min-h-screen lg:min-h-[calc(100vh-4rem)]
+          flex flex-col bg-[var(--k-paper)] text-[var(--k-text)] text-base leading-[1.55] ${className}`}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
 export function KoelShell({
   children,
   onLanding = false,
@@ -26,9 +42,8 @@ export function KoelShell({
   children: ReactNode;
   onLanding?: boolean;
 }) {
-  useKoelBg();
   return (
-    <div className="koel-page font-sans min-h-screen flex flex-col overflow-x-clip bg-[var(--k-paper)] text-[var(--k-text)] text-base leading-[1.55]">
+    <KoelSheet>
       <SkipLink />
       <header>
         <TopStrip />
@@ -38,6 +53,6 @@ export function KoelShell({
         {children}
       </main>
       <KoelFooter />
-    </div>
+    </KoelSheet>
   );
 }

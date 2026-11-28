@@ -202,6 +202,15 @@ html.koel-active,
 html.koel-active body {
   background: #F2F6F1;
 }
+@media (min-width: 1024px) {
+  html.koel-active,
+  html.koel-active body {
+    background: #0A0A0F;
+  }
+}
+.koel-backdrop {
+  background: #0A0A0F;
+}
 
 @layer base {
   * {
