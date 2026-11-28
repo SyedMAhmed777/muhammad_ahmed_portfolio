@@ -31,10 +31,25 @@ const getGroupHoverClasses = (chipColor?: string) => {
 
 export const projects = [
   {
+    id: 6,
+    name: "Koel",
+    subtitle: "AI Front Desk Landing Page",
+    description: "A landing page for an AI front desk that answers calls, texts and chats for small clinics. I designed it and coded it in React, with a live demo, pricing, and sign up pages.",
+    tools: ["UI Design", "Web Design", "Prototyping", "Interaction Design"],
+    category: "Landing Page",
+    badge: "Concept",
+    gradient: "from-[#0C3A2E]/40 via-[#2FA37A]/15 to-[#F5A524]/10",
+    accent: "from-[#0C3A2E] to-[#F5A524]",
+    icon: MessagesSquare,
+    href: "/concept/koel",
+    thumbnail: "/koel-thumbnail.png",
+    chipColor: "text-[#2FA37A] bg-[#2FA37A]/10 border-[#2FA37A]/20",
+  },
+  {
     id: 1,
     name: "PayGoDash",
     subtitle: "Website Design",
-    description: "A modern fintech dashboard website redesigned for clarity and conversion, featuring clean data visualisation, intuitive navigation, and a bold visual identity built for the web.",
+    description: "A fintech dashboard website, redesigned for clarity and conversion. Clean data visuals, simple navigation, and a bold identity.",
     tools: ["Figma", "UI Design", "Prototyping", "Branding"],
     category: "Web Design",
     badge: "Case Study",
@@ -46,25 +61,10 @@ export const projects = [
     chipColor: "text-[#6366F1] bg-[#6366F1]/10 border-[#6366F1]/20",
   },
   {
-    id: 2,
-    name: "Jsoor",
-    subtitle: "Brand Guidelines",
-    description: "Full brand identity for Jsoor Global, a GCC consultancy for startups and SMEs. Covers logo variants, clear space rules, colour palette (Pine Green, Aquamarine, Azure), DM Sans typography, and stationery across business cards, letterhead, and real-world mockups.",
-    tools: ["Figma", "Adobe Illustrator", "Adobe Photoshop", "Brand Identity", "Logo Design", "Typography"],
-    category: "Branding",
-    badge: "Brand Guidelines",
-    gradient: "from-[#00796B]/30 via-[#00796B]/15 to-[#AAF2E3]/10",
-    accent: "from-[#00796B] to-[#AAF2E3]",
-    icon: Palette,
-    href: "/brand-guide/jsoor",
-    thumbnail: "/jsoor/01.png",
-    chipColor: "text-[#00796B] bg-[#00796B]/10 border-[#00796B]/20",
-  },
-  {
     id: 3,
     name: "Lumen",
     subtitle: "IoT Companion App",
-    description: "Smart-home app spanning 8 screen areas: a guided 60-second pairing flow with live countdown, error recovery, bulk device management, automation scenes, and a profile built around voice-assistant integrations. 7/7 users paired without assistance.",
+    description: "A smart-home app with a guided 60-second pairing flow. 7 of 7 test users paired a device without help.",
     tools: ["Figma", "UX Research", "Interaction Design", "Prototyping"],
     category: "Mobile App",
     badge: "Design Project",
@@ -81,10 +81,25 @@ export const projects = [
     ],
   },
   {
+    id: 2,
+    name: "Jsoor",
+    subtitle: "Brand Guidelines",
+    description: "Brand identity for Jsoor Global, a GCC consultancy for startups and SMEs. Logo system, colour palette, typography, and stationery.",
+    tools: ["Figma", "Adobe Illustrator", "Adobe Photoshop", "Brand Identity", "Logo Design", "Typography"],
+    category: "Branding",
+    badge: "Brand Guidelines",
+    gradient: "from-[#00796B]/30 via-[#00796B]/15 to-[#AAF2E3]/10",
+    accent: "from-[#00796B] to-[#AAF2E3]",
+    icon: Palette,
+    href: "/brand-guide/jsoor",
+    thumbnail: "/jsoor/01.png",
+    chipColor: "text-[#00796B] bg-[#00796B]/10 border-[#00796B]/20",
+  },
+  {
     id: 4,
     name: "Nicotina",
     subtitle: "Gamified Quit-Smoking App",
-    description: "A gamified quit-smoking companion for iOS & Android. A veggie mascot tracks your habits, money saved, and lungs, rewarding you for showing up even on days you slip. Designed across 29 screens including onboarding, diary, calculators, reward shop, and community.",
+    description: "A gamified quit-smoking app for iOS and Android. A veggie mascot tracks habits, money saved, and lung health across 29 screens.",
     tools: ["Figma", "UX Research", "Interaction Design", "Prototyping", "Notion"],
     category: "Mobile App",
     badge: "Project",
@@ -99,7 +114,7 @@ export const projects = [
     id: 5,
     name: "Serene",
     subtitle: "Mental Health & Self-Care Companion",
-    description: "A restorative mental health app connecting clients with licensed therapists while quietly tracking everyday wellness signals (sleep, mood, steps, calories) shaping our wellbeing. Built as a dual persona platform designed across 25 polished screens.",
+    description: "A mental health app that connects clients with licensed therapists. It also tracks sleep, mood, and activity across 25 screens.",
     tools: ["Figma", "UX Research", "Interaction Design", "Prototyping", "Information Architecture"],
     category: "Mobile App",
     badge: "Design Project",
@@ -109,21 +124,6 @@ export const projects = [
     href: "/case-study/serene",
     thumbnail: "/serene-thumbnail.png",
     chipColor: "text-[#5E8B7E] bg-[#5E8B7E]/10 border-[#5E8B7E]/20",
-  },
-  {
-    id: 6,
-    name: "Koel",
-    subtitle: "AI Front Desk Concept Site",
-    description: "A concept marketing site for an AI front desk that answers calls, texts and web chats for small clinics. Designed and built end to end: landing page with an interactive product demo, pricing with a live cost estimator, and sign in and sign up flows, coded in React and Tailwind.",
-    tools: ["UI Design", "Web Design", "Prototyping", "Interaction Design"],
-    category: "Web Design",
-    badge: "Concept",
-    gradient: "from-[#0C3A2E]/40 via-[#2FA37A]/15 to-[#F5A524]/10",
-    accent: "from-[#0C3A2E] to-[#F5A524]",
-    icon: MessagesSquare,
-    href: "/concept/koel",
-    thumbnail: "/koel-thumbnail.png",
-    chipColor: "text-[#2FA37A] bg-[#2FA37A]/10 border-[#2FA37A]/20",
   },
 ];
 
@@ -156,7 +156,7 @@ export default function Projects() {
           >
             <span className="text-primary font-mono text-sm font-medium tracking-widest uppercase">02</span>
             <div className="h-px flex-1 bg-border max-w-[60px]" />
-            <h2 className="font-display font-bold text-4xl sm:text-5xl tracking-tighter">My Work</h2>
+            <h2 className="font-display font-bold text-4xl sm:text-5xl tracking-tighter">Selected Work</h2>
           </motion.div>
         </div>
 
@@ -166,7 +166,7 @@ export default function Projects() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-muted-foreground text-lg mb-10 max-w-xl"
         >
-          A selection of work that showcases the depth and range of my design practice.
+          A few projects I'm proud of. Each one started with a real problem.
         </motion.p>
 
         {/*
@@ -351,6 +351,7 @@ export default function Projects() {
                   <h3 className="font-display font-bold text-xl tracking-tight mb-1 group-hover:text-white transition-colors duration-300">
                     {project.name}
                   </h3>
+                  <p className="text-foreground/70 text-sm font-medium mb-2">{project.subtitle}</p>
                   <p className="text-muted-foreground text-sm mb-4 leading-relaxed line-clamp-3">
                     {project.description}
                   </p>

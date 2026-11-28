@@ -6,7 +6,7 @@ const services = [
   {
     icon: Search,
     title: "UX Design & Strategy",
-    description: "End-to-end UX strategy grounded in user research. From information architecture and flows to validated design decisions that drive real outcomes.",
+    description: "UX strategy built on real user research. Clear structure, clear flows, and decisions you can defend.",
     iconColor: "text-violet-400",
     iconBg: "bg-violet-500/10",
     iconBorder: "border-violet-500/20",
@@ -17,7 +17,7 @@ const services = [
   {
     icon: Smartphone,
     title: "Mobile App Design",
-    description: "Native mobile experiences for iOS and Android that feel intuitive, polished, and aligned with platform conventions. Built for real users.",
+    description: "iOS and Android apps that feel natural to use and follow platform conventions.",
     iconColor: "text-cyan-400",
     iconBg: "bg-cyan-500/10",
     iconBorder: "border-cyan-500/20",
@@ -28,7 +28,7 @@ const services = [
   {
     icon: Grid,
     title: "Design System Creation",
-    description: "Scalable, tokenized design systems with reusable components, documentation, and developer handoff assets that keep teams moving fast.",
+    description: "Reusable components, tokens, and docs that keep design and code in sync.",
     iconColor: "text-amber-400",
     iconBg: "bg-amber-500/10",
     iconBorder: "border-amber-500/20",
@@ -39,7 +39,7 @@ const services = [
   {
     icon: FlaskConical,
     title: "User Research & Testing",
-    description: "Structured qualitative and quantitative research: interviews, usability tests, card sorting, and A/B testing, to ground every design decision.",
+    description: "Interviews, usability tests, card sorting, and A/B tests. Every decision rests on evidence.",
     iconColor: "text-emerald-400",
     iconBg: "bg-emerald-500/10",
     iconBorder: "border-emerald-500/20",
@@ -50,7 +50,7 @@ const services = [
   {
     icon: MousePointer,
     title: "Interaction Design & Prototyping",
-    description: "High-fidelity interactive prototypes that communicate motion, transitions, and micro-interactions with precision before a single line of code is written.",
+    description: "Interactive prototypes that show motion and micro-interactions before any code is written.",
     iconColor: "text-rose-400",
     iconBg: "bg-rose-500/10",
     iconBorder: "border-rose-500/20",
@@ -61,7 +61,7 @@ const services = [
   {
     icon: ShieldCheck,
     title: "UX Audit & Accessibility",
-    description: "Heuristic evaluation and WCAG compliance review that identifies friction points, accessibility gaps, and quick win improvements across your product.",
+    description: "Heuristic and WCAG reviews that find friction, accessibility gaps, and quick wins.",
     iconColor: "text-sky-400",
     iconBg: "bg-sky-500/10",
     iconBorder: "border-sky-500/20",
@@ -100,7 +100,7 @@ export default function Services() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-muted-foreground text-lg mb-16 max-w-xl"
         >
-          What I bring to every engagement, from discovery to delivery.
+          What I can help with, from first idea to final handoff.
         </motion.p>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">

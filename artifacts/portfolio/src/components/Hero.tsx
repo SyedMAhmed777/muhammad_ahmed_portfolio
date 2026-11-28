@@ -110,8 +110,11 @@ export default function Hero() {
           <p className="text-xl sm:text-2xl md:text-3xl font-display font-medium text-primary mb-6 tracking-tight">
             Product & UI/UX Designer
           </p>
+          <p className="text-foreground text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed mb-3 text-balance">
+            I design products people understand on the first try.
+          </p>
           <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-12">
-            Turning complex ideas into simple, intuitive digital products.
+            3+ years. 30+ projects shipped across fintech, health and IoT.
           </p>
         </motion.div>
 

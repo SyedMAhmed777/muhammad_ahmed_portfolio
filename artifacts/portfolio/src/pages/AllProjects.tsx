@@ -9,6 +9,7 @@ import {
   Smartphone,
   LayoutDashboard,
   BookOpen,
+  PanelTop,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { projects } from "@/components/Projects";
@@ -16,6 +17,7 @@ import { projects } from "@/components/Projects";
 const categories = [
   "All",
   "Case Study",
+  "Landing Page",
   "Web Design",
   "Mobile App",
   "Branding",
@@ -25,6 +27,8 @@ const getCategoryIcon = (category: string) => {
   switch (category) {
     case "Case Study":
       return BookOpen;
+    case "Landing Page":
+      return PanelTop;
     case "Web Design":
       return LayoutDashboard;
     case "Mobile App":
@@ -99,12 +103,11 @@ export default function AllProjects() {
         {/* Title */}
         <div className="mb-12">
           <h1 className="font-display font-bold text-4xl sm:text-5xl md:text-6xl tracking-tight mb-4">
-            Archive & Showcase
+            All Projects
           </h1>
           <p className="text-muted-foreground text-lg max-w-2xl leading-relaxed">
-            A comprehensive look at my design and product engineering works
-            across mobile interfaces, web experiences, case studies and
-            corporate brand guides.
+            Landing pages, websites, mobile apps and brand work. Pick a
+            category or browse everything.
           </p>
         </div>
 
@@ -342,9 +345,10 @@ export default function AllProjects() {
                     </div>
                   </div>
 
-                  <h3 className="font-display font-bold text-xl tracking-tight mb-2 group-hover:text-white transition-colors duration-300">
+                  <h3 className="font-display font-bold text-xl tracking-tight mb-1 group-hover:text-white transition-colors duration-300">
                     {project.name}
                   </h3>
+                  <p className="text-foreground/70 text-sm font-medium mb-2">{project.subtitle}</p>
                   <p className="text-muted-foreground text-sm mb-6 leading-relaxed line-clamp-3 flex-grow">
                     {project.description}
                   </p>

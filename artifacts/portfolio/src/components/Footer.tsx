@@ -16,7 +16,7 @@ export default function Footer() {
             <span className="font-display font-bold text-xl tracking-tighter">
               Muhammad Ahmed<span className="text-primary">.</span>
             </span>
-            <p className="text-muted-foreground text-xs">Designed & Built with care</p>
+            <p className="text-muted-foreground text-xs">Designed and built by me</p>
           </div>
 
           <p className="text-muted-foreground text-sm">

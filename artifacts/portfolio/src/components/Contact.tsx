@@ -98,10 +98,10 @@ export default function Contact() {
             transition={{ duration: 0.7, delay: 0.2 }}
           >
             <h3 className="font-display font-bold text-3xl sm:text-4xl tracking-tighter mb-6 leading-tight">
-              Let's Build Something Great
+              Have a role or a project in mind?
             </h3>
             <p className="text-muted-foreground leading-relaxed mb-8">
-              Whether you have a project in mind, want to collaborate, or just want to say hello. My inbox is always open.
+              I'm open to full-time roles and freelance work. Send a message. I read every one.
             </p>
 
             <a
