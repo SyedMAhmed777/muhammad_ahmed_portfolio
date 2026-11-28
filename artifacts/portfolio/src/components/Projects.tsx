@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { useHashLocation } from "@/hooks/use-hash-location";
 import { motion, useInView } from "framer-motion";
-import { ArrowUpRight, LayoutDashboard, Smartphone, Palette, Gamepad2 } from "lucide-react";
+import { ArrowUpRight, LayoutDashboard, Smartphone, Palette, Gamepad2, MessagesSquare } from "lucide-react";
 
 const toolColors: Record<string, string> = {
   "Figma":              "text-violet-400 bg-violet-400/10 border-violet-400/20",
@@ -109,6 +109,21 @@ export const projects = [
     href: "/case-study/serene",
     thumbnail: "/serene-thumbnail.png",
     chipColor: "text-[#5E8B7E] bg-[#5E8B7E]/10 border-[#5E8B7E]/20",
+  },
+  {
+    id: 6,
+    name: "Koel",
+    subtitle: "AI Front Desk Concept Site",
+    description: "A concept marketing site for an AI front desk that answers calls, texts and web chats for small clinics. Designed and built end to end: landing page with an interactive product demo, pricing with a live cost estimator, and sign in and sign up flows, coded in React and Tailwind.",
+    tools: ["UI Design", "Web Design", "Prototyping", "Interaction Design"],
+    category: "Web Design",
+    badge: "Concept",
+    gradient: "from-[#0C3A2E]/40 via-[#2FA37A]/15 to-[#F5A524]/10",
+    accent: "from-[#0C3A2E] to-[#F5A524]",
+    icon: MessagesSquare,
+    href: "/concept/koel",
+    thumbnail: "/koel-thumbnail.png",
+    chipColor: "text-[#2FA37A] bg-[#2FA37A]/10 border-[#2FA37A]/20",
   },
 ];
 

@@ -11,6 +11,10 @@ import JsoorBrandGuide from "@/pages/JsoorBrandGuide";
 import NicotinaCaseStudy from "@/pages/NicotinaCaseStudy";
 import SereneCaseStudy from "@/pages/SereneCaseStudy";
 import AllProjects from "@/pages/AllProjects";
+import KoelLanding from "@/pages/KoelLanding";
+import KoelPricing from "@/pages/KoelPricing";
+import KoelLogin from "@/pages/KoelLogin";
+import KoelSignup from "@/pages/KoelSignup";
 import { useHashLocation } from "@/hooks/use-hash-location";
 
 
@@ -26,6 +30,10 @@ function Router() {
       <Route path="/brand-guide/jsoor" component={JsoorBrandGuide} />
       <Route path="/case-study/nicotina" component={NicotinaCaseStudy} />
       <Route path="/case-study/serene" component={SereneCaseStudy} />
+      <Route path="/concept/koel/pricing" component={KoelPricing} />
+      <Route path="/concept/koel/login" component={KoelLogin} />
+      <Route path="/concept/koel/signup" component={KoelSignup} />
+      <Route path="/concept/koel" component={KoelLanding} />
       <Route component={NotFound} />
     </Switch>
   );

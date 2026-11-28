@@ -141,6 +141,68 @@
   --sidebar-ring: 258 90% 66%;
 }
 
+/* Koel concept site tokens */
+.koel-page {
+  --k-paper: #F2F6F1;    /* cool pale green-white page bg */
+  --k-surface: #FFFFFF;
+  --k-tint: #E4ECE5;     /* band bg */
+  --k-green: #0C3A2E;    /* headings, dark sections, primary button */
+  --k-green-2: #14523F;  /* hover / raised on green */
+  --k-green-3: #082A21;  /* pressed */
+  --k-text: #22302B;     /* body */
+  --k-muted: #55655E;    /* captions; must stay >= 4.5:1 on paper and tint */
+  --k-line: #CFDAD2;
+  --k-saffron: #F5A524;  /* single accent: highlights, active states on green */
+  --k-saffron-tint: #FBE7C2; /* saffron-tinted tags on light surfaces */
+  --k-saffron-ink: #7A4B00; /* text on saffron tints */
+  --k-leaf: #2FA37A;     /* positive status */
+  --k-leaf-ink: #1B6E4E; /* leaf used as text on light surfaces (>=4.5:1 on tint) */
+  --k-signal: #C8432B;   /* urgent only */
+  --k-on-green: rgba(255, 255, 255, 0.78); /* secondary text on green */
+  --k-shadow: 0 20px 44px -18px rgba(12, 58, 46, 0.4); /* the one shadow, hero panel + floating slips */
+
+  --app-font-display: 'Bricolage Grotesque', sans-serif;
+  --app-font-sans: 'Instrument Sans', sans-serif;
+
+  color-scheme: light;
+}
+
+/* Koel native form controls, always light scheme */
+.koel-page input[type="checkbox"] {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  background: var(--k-surface);
+  border: 1.5px solid var(--k-muted);
+  border-radius: 5px;
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+}
+.koel-page input[type="checkbox"]:checked {
+  background: var(--k-green);
+  border-color: var(--k-green);
+}
+.koel-page input[type="checkbox"]:checked::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  background: var(--k-surface);
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+.koel-page input[type="checkbox"]:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--k-green);
+}
+.koel-page input[type="range"] {
+  accent-color: var(--k-green);
+}
+html.koel-active,
+html.koel-active body {
+  background: #F2F6F1;
+}
+
 @layer base {
   * {
     @apply border-border;
