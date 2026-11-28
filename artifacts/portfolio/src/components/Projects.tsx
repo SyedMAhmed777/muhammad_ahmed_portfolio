@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useHashLocation } from "@/hooks/use-hash-location";
 import { motion, useInView, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, ArrowLeft, ArrowRight, LayoutDashboard, Smartphone, Palette, Gamepad2, MessagesSquare } from "lucide-react";
+import { ArrowUpRight, LayoutDashboard, Smartphone, Palette, Gamepad2, MessagesSquare } from "lucide-react";
 import TiltCard from "@/components/TiltCard";
 
 const FILTERS = ["All", "Landing Page", "Web Design", "Mobile App", "Branding"] as const;
@@ -132,37 +132,13 @@ export const projects = [
 
 export default function Projects() {
   const ref = useRef(null);
-  const scrollRef = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
   const [, navigate] = useHashLocation();
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
-  const [atStart, setAtStart] = useState(true);
-  const [atEnd, setAtEnd] = useState(false);
 
-  const filtered = filter === "All" ? projects : projects.filter((p) => p.category === filter);
+  const filtered = (filter === "All" ? projects : projects.filter((p) => p.category === filter)).slice(0, 3);
 
-  const updateEnds = useCallback(() => {
-    const el = scrollRef.current;
-    if (!el) return;
-    setAtStart(el.scrollLeft <= 2);
-    setAtEnd(el.scrollLeft >= el.scrollWidth - el.clientWidth - 2);
-  }, []);
-
-  useEffect(() => {
-    updateEnds();
-  }, [filtered.length, updateEnds]);
-
-  const selectFilter = (f: (typeof FILTERS)[number]) => {
-    setFilter(f);
-    scrollRef.current?.scrollTo({ left: 0 });
-  };
-
-  const scrollByCard = (dir: number) => {
-    const el = scrollRef.current;
-    if (!el) return;
-    const card = el.querySelector<HTMLElement>("[data-card]");
-    el.scrollBy({ left: dir * ((card?.offsetWidth ?? 380) + 24), behavior: "smooth" });
-  };
+  const selectFilter = (f: (typeof FILTERS)[number]) => setFilter(f);
 
   const openProject = (project: (typeof projects)[number]) => {
     if (project.href) {
@@ -209,7 +185,7 @@ export default function Projects() {
           A few projects I'm proud of. Each one started with a real problem.
         </motion.p>
 
-        {/* Filter pills + strip arrows */}
+        {/* Filter pills */}
         <div className="flex items-center justify-between gap-4 mb-8">
           <div className="flex gap-2 flex-wrap">
             {FILTERS.map((f) => (
@@ -228,43 +204,9 @@ export default function Projects() {
               </button>
             ))}
           </div>
-          <div className="hidden sm:flex gap-2 shrink-0">
-            <button
-              type="button"
-              aria-label="Scroll projects left"
-              disabled={atStart}
-              onClick={() => scrollByCard(-1)}
-              className="w-11 h-11 rounded-full border border-card-border bg-card flex items-center justify-center text-foreground transition-colors hover:border-primary/40 disabled:opacity-30 disabled:cursor-default cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            >
-              <ArrowLeft className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              aria-label="Scroll projects right"
-              disabled={atEnd}
-              onClick={() => scrollByCard(1)}
-              className="w-11 h-11 rounded-full border border-card-border bg-card flex items-center justify-center text-foreground transition-colors hover:border-primary/40 disabled:opacity-30 disabled:cursor-default cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            >
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
         </div>
 
-        {/*
-          Horizontal scroll strip that starts aligned inside the container
-          but bleeds out dynamically to the right up to a max-width of 1440px.
-        */}
-        <div
-          ref={scrollRef}
-          onScroll={updateEnds}
-          className="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4"
-          style={{
-            scrollbarWidth: "none",
-            msOverflowStyle: "none",
-            marginRight: "calc(-1 * max(0px, 100vw - 100%) / 2)",
-            paddingRight: "2rem",
-          }}
-        >
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout" initial={false}>
             {filtered.map((project, i) => (
               <TiltCard
@@ -285,7 +227,7 @@ export default function Projects() {
                     openProject(project);
                   }
                 }}
-                className={`group relative rounded-2xl border border-card-border bg-card overflow-hidden shrink-0 snap-start w-[320px] sm:w-[360px] lg:w-[380px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${project.href || (project as any).externalHref ? "cursor-pointer" : ""}`}
+                className={`group relative rounded-2xl border border-card-border bg-card overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${project.href || (project as any).externalHref ? "cursor-pointer" : ""}`}
                 data-testid={`card-project-${project.id}`}
               >
                 {/* Card thumbnail / placeholder */}
