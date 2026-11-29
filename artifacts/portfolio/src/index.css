@@ -212,6 +212,50 @@ html.koel-active body {
   background: #0A0A0F;
 }
 
+/* Rangshot concept site tokens */
+.rangshot-page {
+  --b-paper: #FAFAF8;    /* near-white warm page bg */
+  --b-surface: #FFFFFF;
+  --b-ink: #181511;      /* headings, dark buttons */
+  --b-text: #2E2A25;     /* body */
+  --b-muted: #57534B;    /* captions, >= 4.5:1 on paper */
+  --b-line: #E7E3DB;
+  --b-accent: #E4411F;   /* vermilion: links, active states, mark */
+  --b-accent-2: #C23314; /* hover */
+  --b-accent-tint: #FCE9E1;
+  --b-accent-ink: #A32C0F; /* text on tint */
+  --b-good: #1E8A5A;
+  --b-good-tint: #E4F4EB;
+  --b-good-ink: #145E3D;
+  --b-panel: #171410;    /* dark demo panels */
+
+  --app-font-sans: 'Instrument Sans', sans-serif;
+  --b-serif: 'Instrument Serif', serif;
+
+  color-scheme: light;
+}
+.rangshot-page input[type="range"] {
+  accent-color: var(--b-accent);
+}
+html.rangshot-active,
+html.rangshot-active body {
+  background: #FAFAF8;
+}
+@media (min-width: 1024px) {
+  html.rangshot-active,
+  html.rangshot-active body {
+    background: #0A0A0F;
+  }
+}
+.rangshot-backdrop {
+  background: #0A0A0F;
+}
+.rangshot-serif {
+  font-family: var(--b-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
 @layer base {
   * {
     @apply border-border;

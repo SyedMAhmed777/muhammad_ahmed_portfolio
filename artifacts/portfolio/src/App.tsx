@@ -15,6 +15,11 @@ import KoelLanding from "@/pages/KoelLanding";
 import KoelPricing from "@/pages/KoelPricing";
 import KoelLogin from "@/pages/KoelLogin";
 import KoelSignup from "@/pages/KoelSignup";
+import RangshotLanding from "@/pages/RangshotLanding";
+import RangshotLogin from "@/pages/RangshotLogin";
+import RangshotSignup from "@/pages/RangshotSignup";
+import RangshotAbout from "@/pages/RangshotAbout";
+import RangshotStories from "@/pages/RangshotStories";
 import { useHashLocation } from "@/hooks/use-hash-location";
 
 
@@ -34,6 +39,11 @@ function Router() {
       <Route path="/concept/koel/login" component={KoelLogin} />
       <Route path="/concept/koel/signup" component={KoelSignup} />
       <Route path="/concept/koel" component={KoelLanding} />
+      <Route path="/concept/rangshot/login" component={RangshotLogin} />
+      <Route path="/concept/rangshot/signup" component={RangshotSignup} />
+      <Route path="/concept/rangshot/about" component={RangshotAbout} />
+      <Route path="/concept/rangshot/stories" component={RangshotStories} />
+      <Route path="/concept/rangshot" component={RangshotLanding} />
       <Route component={NotFound} />
     </Switch>
   );

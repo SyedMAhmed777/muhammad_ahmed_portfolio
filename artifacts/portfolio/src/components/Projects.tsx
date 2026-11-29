@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { useHashLocation } from "@/hooks/use-hash-location";
 import { motion, useInView, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, LayoutDashboard, Smartphone, Palette, Gamepad2, MessagesSquare } from "lucide-react";
+import { ArrowUpRight, LayoutDashboard, Smartphone, Palette, Gamepad2, MessagesSquare, GalleryHorizontalEnd } from "lucide-react";
 import TiltCard from "@/components/TiltCard";
 
 const FILTERS = ["All", "Landing Page", "Web Design", "Mobile App", "Branding"] as const;
@@ -34,19 +34,19 @@ const getGroupHoverClasses = (chipColor?: string) => {
 
 export const projects = [
   {
-    id: 6,
-    name: "Koel",
-    subtitle: "AI Front Desk Landing Page",
-    description: "A landing page for an AI front desk that answers calls, texts and chats for small clinics. I designed it and coded it in React, with a live demo, pricing, and sign up pages.",
+    id: 7,
+    name: "Rangshot",
+    subtitle: "Creative Automation Landing Page",
+    description: "A landing page for an AI platform that renders branded images, videos and PDFs on schedule. I designed it and coded it in React, with a live product mockup, agent setup, pricing and FAQs.",
     tools: ["UI Design", "Web Design", "Prototyping", "Interaction Design"],
     category: "Landing Page",
     badge: "Concept",
-    gradient: "from-[#0C3A2E]/40 via-[#2FA37A]/15 to-[#F5A524]/10",
-    accent: "from-[#0C3A2E] to-[#F5A524]",
-    icon: MessagesSquare,
-    href: "/concept/koel",
-    thumbnail: "/koel-thumbnail.png",
-    chipColor: "text-[#2FA37A] bg-[#2FA37A]/10 border-[#2FA37A]/20",
+    gradient: "from-[#E4411F]/35 via-[#E4411F]/12 to-[#FAFAF8]/10",
+    accent: "from-[#E4411F] to-[#F5A524]",
+    icon: GalleryHorizontalEnd,
+    href: "/concept/rangshot",
+    thumbnail: "/rangshot-thumbnail.svg",
+    chipColor: "text-[#E4411F] bg-[#E4411F]/10 border-[#E4411F]/25",
   },
   {
     id: 1,
@@ -62,6 +62,21 @@ export const projects = [
     href: "/case-study/paygo-dash",
     thumbnail: "/paygo-dash-thumbnail.png",
     chipColor: "text-[#6366F1] bg-[#6366F1]/10 border-[#6366F1]/20",
+  },
+  {
+    id: 6,
+    name: "Koel",
+    subtitle: "AI Front Desk Landing Page",
+    description: "A landing page for an AI front desk that answers calls, texts and chats for small clinics. I designed it and coded it in React, with a live demo, pricing, and sign up pages.",
+    tools: ["UI Design", "Web Design", "Prototyping", "Interaction Design"],
+    category: "Landing Page",
+    badge: "Concept",
+    gradient: "from-[#0C3A2E]/40 via-[#2FA37A]/15 to-[#F5A524]/10",
+    accent: "from-[#0C3A2E] to-[#F5A524]",
+    icon: MessagesSquare,
+    href: "/concept/koel",
+    thumbnail: "/koel-thumbnail.png",
+    chipColor: "text-[#2FA37A] bg-[#2FA37A]/10 border-[#2FA37A]/20",
   },
   {
     id: 3,
