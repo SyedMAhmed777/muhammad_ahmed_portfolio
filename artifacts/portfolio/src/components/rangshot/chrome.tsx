@@ -38,18 +38,31 @@ const scrollTo = (hash: string) => {
 };
 
 export function RangshotNav() {
-  const [, navigate] = useHashLocation();
+  const [location, navigate] = useHashLocation();
   const [open, setOpen] = useState(false);
   const goLink = (l: (typeof NAV_LINKS)[number]) => {
-    if (l.route) navigate(l.route);
-    else if (l.href) scrollTo(l.href);
+    if (l.route) {
+      navigate(l.route);
+    } else if (l.href) {
+      const href = l.href;
+      if (location === '/concept/rangshot') {
+        scrollTo(href);
+      } else {
+        navigate('/concept/rangshot');
+        setTimeout(() => scrollTo(href), 250);
+      }
+    }
+  };
+  const goHome = () => {
+    if (location !== '/concept/rangshot') navigate('/concept/rangshot');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
   return (
     <nav aria-label="Rangshot" className="bg-[var(--b-paper)]/95 backdrop-blur border-b border-[var(--b-line)] sticky top-0 z-40">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
         <button
           type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          onClick={goHome}
           className={`inline-flex items-center gap-2.5 cursor-pointer ${FOCUS}`}
         >
           <RangshotMark />
