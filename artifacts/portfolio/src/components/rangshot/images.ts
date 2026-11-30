@@ -4,6 +4,7 @@
    tools a concept product would integrate with. */
 
 import { createElement } from "react";
+import { Webhook, Link2, KeyRound, Package, Slack, Linkedin, Workflow, Bot, SquareTerminal, Braces, Compass, type LucideIcon } from "lucide-react";
 
 const u = (id: string, w = 640) =>
   `https://images.unsplash.com/${id}?q=80&w=${w}&auto=format&fit=crop`;
@@ -33,14 +34,9 @@ export const TOOL_ICONS: Record<string, string> = {
   Zapier: si("zapier", "FF4A00"),
   Make: si("make"),
   n8n: si("n8n", "EA4B71"),
-  Webhooks: si("webhook"),
-  "Dynamic URLs": si("linkdot"),
   "REST API": si("openapiinitiative"),
-  "Signed URLs": si("keycdn"),
-  SDKs: si("npm"),
   "Rangshot CLI": si("gnubash"),
   Instagram: si("instagram", "E4405F"),
-  LinkedIn: si("linkedin", "0A66C2"),
   X: si("x"),
   TikTok: si("tiktok"),
   YouTube: si("youtube", "FF0000"),
@@ -50,20 +46,31 @@ export const TOOL_ICONS: Record<string, string> = {
   Airtable: si("airtable", "18BFFF"),
   Notion: si("notion"),
   Shopify: si("shopify", "95BF47"),
-  Slack: si("slack", "4A154B"),
   Drive: si("googledrive", "4285F4"),
-  Pipedream: si("pipedream"),
   Claude: si("anthropic", "D97757"),
-  ChatGPT: si("openai"),
   Cursor: si("cursor"),
   Copilot: si("githubcopilot", "8957E5"),
-  Codex: si("openai"),
-  "VS Code": si("visualstudiocode", "007ACC"),
   "Agent skill": si("modelcontextprotocol"),
+};
+
+const LUCIDE_ICONS: Record<string, LucideIcon> = {
+  Webhooks: Webhook,
+  "Dynamic URLs": Link2,
+  "Signed URLs": KeyRound,
+  SDKs: Package,
+  Slack,
+  LinkedIn: Linkedin,
+  Pipedream: Workflow,
+  ChatGPT: Bot,
+  Codex: SquareTerminal,
+  "VS Code": Braces,
+  "Explore agents": Compass,
 };
 
 export function ToolIcon({ name, className = "w-3.5 h-3.5" }: { name: string; className?: string }) {
   const src = TOOL_ICONS[name];
-  if (!src) return null;
-  return createElement("img", { src, alt: "", "aria-hidden": true, className });
+  if (src) return createElement("img", { src, alt: "", "aria-hidden": true, className });
+  const Lucide = LUCIDE_ICONS[name];
+  if (Lucide) return createElement(Lucide, { className, "aria-hidden": true, strokeWidth: 1.8 });
+  return null;
 }

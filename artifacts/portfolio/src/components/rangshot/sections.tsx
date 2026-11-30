@@ -82,9 +82,9 @@ export function Design() {
         <div className="mt-10 rounded-2xl overflow-hidden border border-[var(--b-line)] bg-[var(--b-panel)] text-[#EDE8DD]">
           <div className="aspect-video max-h-[520px] relative overflow-hidden">
             <img src={IMG.deskWide} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-[var(--b-panel)]/72" />
+            <div className="absolute inset-0 bg-[var(--b-panel)]/45" />
             <div className="absolute inset-0"
-              style={{ backgroundImage: "radial-gradient(circle at 30% 40%, rgba(228,65,31,0.28), transparent 45%), radial-gradient(circle at 75% 70%, rgba(30,138,90,0.2), transparent 40%)" }} />
+              style={{ backgroundImage: "radial-gradient(circle at 50% 50%, rgba(24,21,17,0.55), transparent 42%), radial-gradient(circle at 30% 40%, rgba(228,65,31,0.28), transparent 45%), radial-gradient(circle at 75% 70%, rgba(30,138,90,0.2), transparent 40%)" }} />
             <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-5">
               <button
                 type="button"
